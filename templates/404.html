@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Страница не найдена{% endblock %}
+{% block content %}
+    <div class="text-center mt-5">
+        <h1 class="text-danger display-1">404</h1>
+        <h2>Страница не найдена</h2>
+        <p>Возможно, документ был удален или адрес введен неверно.</p>
+        <a href="{% url 'homepage:index' %}" class="btn btn-primary mt-3">На главную</a>
+    </div>
+{% endblock %}

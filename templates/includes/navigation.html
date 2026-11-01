@@ -1,0 +1,13 @@
+{% load static %}
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container">
+        <a class="navbar-brand" href="{% url 'homepage:index' %}">
+            <img src="{% static 'homepage/img/logo.png' %}" alt="Logo" width="30" height="30" class="d-inline-block align-text-top me-2">
+            FamilyVault
+        </a>
+        <div class="navbar-nav">
+            <a class="nav-link" href="{% url 'homepage:index' %}">Главная</a>
+            <a class="nav-link" href="{% url 'documents:list' %}">Документы</a>
+        </div>
+    </div>
+</nav>

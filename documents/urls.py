@@ -1,7 +1,9 @@
 from django.urls import path
 from . import views
 
+app_name = 'documents'
+
 urlpatterns = [
-    path('', views.documents_list, name='documents_list'),
-    path('<int:doc_id>/', views.document_detail, name='document_detail'),
+    path('', views.documents_list, name='list'),
+    path('<int:doc_id>/', views.document_detail, name='detail'),
 ]
