@@ -3,13 +3,13 @@
         <div>
             <h5 class="card-title mb-1">
                 <a href="{% url 'documents:detail' document.id %}" class="text-decoration-none text-dark">
-                    {{ document.title|default:"Без названия" }}
+                    {{ document.title }}
                 </a>
             </h5>
             <p class="card-text text-muted small mb-0">
-                Семья: {{ document.family.name }} | Категория: {{ document.category.name }}
+                Семья: {{ document.family_name }} | Категория: {{ document.category_name }}
             </p>
         </div>
-        <span class="badge bg-info text-dark">{{ document.access.level }}</span>
+        <span class="badge bg-info text-dark">{{ document.access_level }}</span>
     </div>
 </div>
