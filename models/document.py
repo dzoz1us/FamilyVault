@@ -13,7 +13,7 @@ class Document:
         family: Family,
         category: Category,
         access: Access,
-        date_added: str
+        date_added: str,
     ) -> None:
         self.id = doc_id
         self.title = title
@@ -38,7 +38,7 @@ class Document:
         data: dict,
         families: list[Family],
         categories: list[Category],
-        accesses: list[Access]
+        accesses: list[Access],
     ) -> "Document":
         """Создать объект документа из словаря JSON."""
         family = next((f for f in families if f.id == data["family_id"]), None)
@@ -55,7 +55,7 @@ class Document:
             family=family,
             category=category,
             access=access,
-            date_added=data["date_added"]
+            date_added=data["date_added"],
         )
 
     def to_dict(self) -> dict:
@@ -66,5 +66,5 @@ class Document:
             "family_id": self.family.id,
             "category_id": self.category.id,
             "access_id": self.access.id,
-            "date_added": self.date_added
+            "date_added": self.date_added,
         }

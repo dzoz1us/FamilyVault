@@ -13,14 +13,8 @@ class Family:
     @classmethod
     def from_data(cls, data: dict) -> "Family":
         """Создать объект семьи из словаря JSON."""
-        return cls(
-            family_id=data["id"],
-            name=data["name"]
-        )
+        return cls(family_id=data["id"], name=data["name"])
 
     def to_dict(self) -> dict:
         """Преобразовать объект в словарь для JSON."""
-        return {
-            "id": self.id,
-            "name": self.name
-        }
+        return {"id": self.id, "name": self.name}

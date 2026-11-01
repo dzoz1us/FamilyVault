@@ -1,10 +1,8 @@
 import pytest
 from models import Family, Category, Access, Document
-from models.documents import (
-    add_document,
-    find_documents_by_access,
-    get_document_status
-)
+from models.documents import (add_document,
+                              find_documents_by_access,
+                              get_document_status)
 
 
 def test_document_creation():
@@ -19,7 +17,7 @@ def test_document_creation():
         family=family,
         category=category,
         access=access,
-        date_added="2026-09-27"
+        date_added="2026-09-27",
     )
 
     assert doc.id == 1
@@ -36,7 +34,8 @@ def test_change_access():
     access_private = Access(1, "Приватный")
     access_public = Access(2, "Для всех")
 
-    doc = Document(1, "Паспорт", family, category, access_private, "2026-09-27")
+    doc = Document(1, "Паспорт", family, category,
+                   access_private, "2026-09-27")
     doc.change_access(access_public)
 
     assert doc.access.level == "Для всех"

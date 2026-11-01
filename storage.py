@@ -12,13 +12,13 @@ DOCUMENTS_FILE = os.path.join(DATA_DIR, "documents.json")
 
 def _save_to_json(data: list, filename: str) -> None:
     os.makedirs(os.path.dirname(filename), exist_ok=True)
-    with open(filename, 'w', encoding='utf-8') as file:
+    with open(filename, "w", encoding="utf-8") as file:
         json.dump(data, file, ensure_ascii=False, indent=4)
 
 
 def _load_from_json(filename: str) -> list:
     try:
-        with open(filename, 'r', encoding='utf-8') as file:
+        with open(filename, "r", encoding="utf-8") as file:
             return json.load(file)
     except (FileNotFoundError, json.JSONDecodeError):
         return []
@@ -37,8 +37,8 @@ def save_categories(categories: List[Category]) -> None:
 
 
 def load_categories() -> List[Category]:
-    return ([Category.from_data(item) for
-             item in _load_from_json(CATEGORIES_FILE)])
+    return [Category.from_data(item) for item in
+            _load_from_json(CATEGORIES_FILE)]
 
 
 def save_accesses(accesses: List[Access]) -> None:
@@ -54,9 +54,7 @@ def save_documents(documents: List[Document]) -> None:
 
 
 def load_documents(
-    families: List[Family],
-    categories: List[Category],
-    accesses: List[Access]
+    families: List[Family], categories: List[Category], accesses: List[Access]
 ) -> List[Document]:
     raw_data = _load_from_json(DOCUMENTS_FILE)
     documents = []

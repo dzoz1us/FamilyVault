@@ -1,13 +1,16 @@
 from models import Family, Category, Access
-from models.documents import (
-    add_document, find_documents_by_access,
-    get_document_status
-)
+from models.documents import (add_document,
+                              find_documents_by_access,
+                              get_document_status)
 from storage import (
-    load_families, save_families,
-    load_categories, save_categories,
-    load_accesses, save_accesses,
-    load_documents, save_documents
+    load_families,
+    save_families,
+    load_categories,
+    save_categories,
+    load_accesses,
+    save_accesses,
+    load_documents,
+    save_documents,
 )
 
 
@@ -23,16 +26,13 @@ def init_reference_data():
         categories = [
             Category(1, "Личные документы"),
             Category(2, "Образование"),
-            Category(3, "Медицина")
+            Category(3, "Медицина"),
         ]
         save_categories(categories)
 
     accesses = load_accesses()
     if not accesses:
-        accesses = [
-            Access(1, "Приватный"),
-            Access(2, "Для всех")
-        ]
+        accesses = [Access(1, "Приватный"), Access(2, "Для всех")]
         save_accesses(accesses)
 
     return families, categories, accesses
@@ -53,7 +53,7 @@ def main() -> None:
         choice = input("Выберите действие: ")
 
         try:
-            if choice == '1':
+            if choice == "1":
                 title = input("Название документа: ")
 
                 print("\nДоступные семьи:")
@@ -83,14 +83,14 @@ def main() -> None:
                     documents, title, family, category, access)
                 print(f"✅ Добавлен: {new_doc}")
 
-            elif choice == '2':
+            elif choice == "2":
                 if not documents:
                     print("📭 Список документов пуст.")
                 else:
                     for doc in documents:
                         print(doc)
 
-            elif choice == '3':
+            elif choice == "3":
                 acc_level = input(
                     "Введите уровень доступа (например, Приватный): ")
                 found = find_documents_by_access(documents, acc_level)
@@ -100,11 +100,11 @@ def main() -> None:
                 else:
                     print("❌ Ничего не найдено.")
 
-            elif choice == '4':
+            elif choice == "4":
                 doc_id = int(input("Введите ID документа: "))
                 print(get_document_status(doc_id, documents))
 
-            elif choice == '5':
+            elif choice == "5":
                 save_documents(documents)
                 print("💾 Данные сохранены. До свидания!")
                 break

@@ -11,7 +11,7 @@ def add_document(
     title: str,
     family: Family,
     category: Category,
-    access: Access
+    access: Access,
 ) -> Document:
     """Создаёт объект Document и добавляет его в коллекцию."""
     if not title:
@@ -25,21 +25,20 @@ def add_document(
         family=family,
         category=category,
         access=access,
-        date_added=get_current_date()
+        date_added=get_current_date(),
     )
     documents.append(new_doc)
     return new_doc
 
 
 def find_documents_by_access(
-    documents: List[Document],
-    search_access: str
+    documents: List[Document], search_access: str
 ) -> List[Document]:
     """Ищет документы по уровню доступа."""
-    return (
-        [doc for doc in documents
-         if doc.access.level.lower() == search_access.lower()]
-    )
+    return [
+        doc for doc in documents if
+        doc.access.level.lower() == search_access.lower()
+    ]
 
 
 def get_document_status(doc_id: int, documents: List[Document]) -> str:
