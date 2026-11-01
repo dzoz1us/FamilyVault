@@ -6,5 +6,21 @@
         "category_id": 1,
         "access_id": 1,
         "date_added": "2026-09-27"
+    },
+    {
+        "id": 2,
+        "title": "Загранпаспорт",
+        "family_id": 1,
+        "category_id": 1,
+        "access_id": 1,
+        "date_added": "2026-09-28"
+    },
+    {
+        "id": 3,
+        "title": "Аттестат о среднем общем образовании",
+        "family_id": 1,
+        "category_id": 2,
+        "access_id": 2,
+        "date_added": "2026-09-28"
     }
 ]
