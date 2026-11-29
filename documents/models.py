@@ -2,7 +2,7 @@ from django.db import models
 
 
 class Family(models.Model):
-    name = models.CharField(max_length=150)
+    name = models.CharField("Название семьи", max_length=150)
 
     class Meta:
         db_table = "families"
@@ -15,7 +15,7 @@ class Family(models.Model):
 
 
 class Category(models.Model):
-    name = models.CharField(max_length=150)
+    name = models.CharField("Название категории", max_length=150)
 
     class Meta:
         db_table = "categories"
@@ -28,7 +28,7 @@ class Category(models.Model):
 
 
 class Access(models.Model):
-    level = models.CharField(max_length=100)
+    level = models.CharField("Уровень доступа", max_length=100)
 
     class Meta:
         db_table = "accesses"
@@ -41,27 +41,30 @@ class Access(models.Model):
 
 
 class Document(models.Model):
-    title = models.CharField(max_length=255)
+    title = models.CharField("Название документа", max_length=255)
 
     family = models.ForeignKey(
         Family,
         on_delete=models.PROTECT,
-        related_name="documents"
+        related_name="documents",
+        verbose_name="Семья",
     )
 
     category = models.ForeignKey(
         Category,
         on_delete=models.PROTECT,
-        related_name="documents"
+        related_name="documents",
+        verbose_name="Категория",
     )
 
     access = models.ForeignKey(
         Access,
         on_delete=models.PROTECT,
-        related_name="documents"
+        related_name="documents",
+        verbose_name="Уровень доступа",
     )
 
-    date_added = models.DateField()
+    date_added = models.DateField("Дата добавления")
 
     class Meta:
         db_table = "orm_documents"
