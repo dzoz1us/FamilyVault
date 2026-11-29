@@ -66,6 +66,13 @@ class Document(models.Model):
 
     date_added = models.DateField("Дата добавления")
 
+    attachment = models.FileField(
+        "Файл документа",
+        upload_to="documents/%Y/%m/",
+        blank=True,
+        null=True,
+    )
+
     class Meta:
         db_table = "orm_documents"
         ordering = ["id"]

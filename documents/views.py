@@ -1,68 +1,68 @@
 from django.core.paginator import Paginator
-from django.db.models import Count, Q, F
-from django.shortcuts import render, get_object_or_404
+from django.db.models import Count, F, Q
+from django.shortcuts import render, get_object_or_404, redirect
+from django.utils import timezone
 
-from .models import Document, Family, Category, Access
+from .forms import DocumentFilterForm, DocumentForm
+from .models import Document, Family
 
 
 def documents_list(request):
-    # 1. Получение всех документов.
-    documents_data = Document.objects.all()
-
-    # 2. Оптимизированная загрузка связанных моделей.
-    documents_data = documents_data.select_related(
+    filter_form = DocumentFilterForm(request.GET or None)
+    documents_data = Document.objects.select_related(
         "family", "category", "access"
     )
 
-    # 3. Фильтрация по семье.
-    family_id = request.GET.get("family", "").strip()
-    if family_id.isdigit():
-        documents_data = documents_data.filter(
-            family_id=int(family_id)
-        )
+    family_id = ""
+    category_id = ""
+    access_id = ""
+    search = ""
+    advanced_search = ""
+    public_only = False
+    sort = "id"
 
-    # 4. Фильтрация по категории.
-    category_id = request.GET.get("category", "").strip()
-    if category_id.isdigit():
-        documents_data = documents_data.filter(
-            category_id=int(category_id)
-        )
+    if filter_form.is_valid():
+        data = filter_form.cleaned_data
 
-    # 5. Фильтрация по уровню доступа.
-    access_id = request.GET.get("access", "").strip()
-    if access_id.isdigit():
-        documents_data = documents_data.filter(
-            access_id=int(access_id)
-        )
+        family = data.get("family")
+        category = data.get("category")
+        access = data.get("access")
 
-    # 6. Исключение приватных документов по запросу пользователя.
-    public_only = request.GET.get("public_only", "")
-    if public_only == "1":
-        documents_data = documents_data.exclude(
-            access__level__iexact="Приватный"
-        )
+        family_id = family.pk if family else ""
+        category_id = category.pk if category else ""
+        access_id = access.pk if access else ""
 
-    # 7. Поиск по названию документа.
-    search = request.GET.get("search", "").strip()
-    if search:
-        documents_data = documents_data.filter(
-            title__icontains=search
-        )
+        search = data.get("search", "").strip()
+        advanced_search = data.get("advanced_search", "").strip()
+        public_only = data.get("public_only", False)
+        sort = data.get("sort") or "id"
 
-    # 8. Поиск сразу по нескольким полям.
-    advanced_search = request.GET.get(
-        "advanced_search", ""
-    ).strip()
+        if family:
+            documents_data = documents_data.filter(family=family)
 
-    if advanced_search:
-        documents_data = documents_data.filter(
-            Q(title__icontains=advanced_search)
-            | Q(family__name__icontains=advanced_search)
-            | Q(category__name__icontains=advanced_search)
-        )
+        if category:
+            documents_data = documents_data.filter(category=category)
 
-    # 9. Сортировка по разрешённым полям.
-    sort = request.GET.get("sort", "id")
+        if access:
+            documents_data = documents_data.filter(access=access)
+
+        if public_only:
+            documents_data = documents_data.exclude(
+                access__level__iexact="Приватный"
+            )
+
+        if search:
+            documents_data = documents_data.filter(
+                title__icontains=search
+            )
+
+        if advanced_search:
+            documents_data = documents_data.filter(
+                Q(title__icontains=advanced_search)
+                | Q(family__name__icontains=advanced_search)
+                | Q(category__name__icontains=advanced_search)
+                | Q(access__level__icontains=advanced_search)
+            )
 
     sort_fields = {
         "id": "id",
@@ -72,31 +72,20 @@ def documents_list(request):
         "category": "category__name",
     }
 
-    sort_field = sort_fields.get(sort, "id")
-
-    # 10. Сортировка по одному и дополнительному полю.
     documents_data = documents_data.order_by(
-        sort_field, "id"
-    )
+        sort_fields.get(sort, "id"),
+        "id",
+    )[:1000]
 
-    # 11. Ограничение количества возвращаемых записей.
-    documents_data = documents_data[:1000]
-
-    # 12. Пагинация.
     paginator = Paginator(documents_data, 5)
     page_obj = paginator.get_page(request.GET.get("page"))
 
-    # 13. Получение общего количества документов.
-    total_documents = Document.objects.aggregate(
-        total=Count("id")
-    )["total"]
+    total_documents = Document.objects.count()
 
     context = {
         "documents": page_obj,
         "page_obj": page_obj,
-        "families": Family.objects.order_by("name"),
-        "categories": Category.objects.order_by("name"),
-        "accesses": Access.objects.order_by("level"),
+        "filter_form": filter_form,
         "family_id": family_id,
         "category_id": category_id,
         "access_id": access_id,
@@ -107,31 +96,69 @@ def documents_list(request):
         "total_documents": total_documents,
     }
 
-    return render(
-        request,
-        "documents/document_list.html",
-        context
-    )
+    return render(request, "documents/document_list.html", context)
 
 
 def document_detail(request, doc_id):
-    # 14. Получение конкретного документа.
     document = get_object_or_404(
         Document.objects.select_related(
             "family", "category", "access"
         ),
-        id=doc_id
+        id=doc_id,
     )
 
     return render(
         request,
         "documents/document_detail.html",
-        {"document": document}
+        {"document": document},
+    )
+
+
+def document_create(request):
+    if request.method == "POST":
+        form = DocumentForm(request.POST, request.FILES)
+        if form.is_valid():
+            document = form.save()
+            return redirect("documents:detail", doc_id=document.pk)
+    else:
+        form = DocumentForm(
+            initial={"date_added": timezone.localdate()}
+        )
+
+    return render(
+        request,
+        "documents/document_form.html",
+        {"form": form, "is_edit": False},
+    )
+
+
+def document_edit(request, doc_id):
+    document = get_object_or_404(Document, pk=doc_id)
+
+    if request.method == "POST":
+        form = DocumentForm(
+            request.POST,
+            request.FILES,
+            instance=document,
+        )
+        if form.is_valid():
+            document = form.save()
+            return redirect("documents:detail", doc_id=document.pk)
+    else:
+        form = DocumentForm(instance=document)
+
+    return render(
+        request,
+        "documents/document_form.html",
+        {
+            "form": form,
+            "document": document,
+            "is_edit": True,
+        },
     )
 
 
 def statistics(request):
-    # 15. Подсчёт количества документов в каждой семье.
     stats_data = (
         Family.objects
         .annotate(doc_count=Count("documents"))
@@ -140,18 +167,13 @@ def statistics(request):
         .order_by("-doc_count", "family_name")
     )
 
-    # Дополнительная общая статистика.
-    total_documents = Document.objects.aggregate(
-        total=Count("id")
-    )["total"]
-
-    context = {
-        "stats": stats_data,
-        "total_documents": total_documents,
-    }
+    total_documents = Document.objects.count()
 
     return render(
         request,
         "documents/statistics.html",
-        context
+        {
+            "stats": stats_data,
+            "total_documents": total_documents,
+        },
     )

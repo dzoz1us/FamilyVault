@@ -39,6 +39,24 @@
             {{ document.date_added }}
         </p>
 
+        {% if document.attachment %}
+            <p>
+                <strong>Прикреплённый файл:</strong>
+                <a href="{{ document.attachment.url }}" target="_blank">
+                    Открыть файл
+                </a>
+            </p>
+        {% else %}
+            <p class="text-muted">
+                Файл не прикреплён.
+            </p>
+        {% endif %}
+
+        <a href="{% url 'documents:edit' document.id %}"
+        class="btn btn-warning mt-3">
+            Редактировать
+        </a>
+
         <a href="{% url 'documents:list' %}"
            class="btn btn-outline-secondary mt-3">
             Назад к списку

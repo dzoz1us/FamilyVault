@@ -13,105 +13,42 @@
 </p>
 
 <form method="get" class="card card-body mb-4">
-
     <div class="row g-3">
 
         <div class="col-md-4">
-            <label class="form-label">Поиск по названию</label>
-            <input type="text"
-                   name="search"
-                   class="form-control"
-                   value="{{ search }}">
+            {{ filter_form.search.label_tag }}
+            {{ filter_form.search }}
         </div>
 
         <div class="col-md-4">
-            <label class="form-label">Поиск по всем полям</label>
-            <input type="text"
-                   name="advanced_search"
-                   class="form-control"
-                   value="{{ advanced_search }}">
+            {{ filter_form.advanced_search.label_tag }}
+            {{ filter_form.advanced_search }}
         </div>
 
         <div class="col-md-4">
-            <label class="form-label">Семья</label>
-            <select name="family" class="form-select">
-                <option value="">Все семьи</option>
-                {% for family in families %}
-                    <option value="{{ family.id }}"
-                        {% if family_id == family.id|stringformat:"s" %}
-                            selected
-                        {% endif %}>
-                        {{ family.name }}
-                    </option>
-                {% endfor %}
-            </select>
+            {{ filter_form.family.label_tag }}
+            {{ filter_form.family }}
         </div>
 
         <div class="col-md-4">
-            <label class="form-label">Категория</label>
-            <select name="category" class="form-select">
-                <option value="">Все категории</option>
-                {% for category in categories %}
-                    <option value="{{ category.id }}"
-                        {% if category_id == category.id|stringformat:"s" %}
-                            selected
-                        {% endif %}>
-                        {{ category.name }}
-                    </option>
-                {% endfor %}
-            </select>
+            {{ filter_form.category.label_tag }}
+            {{ filter_form.category }}
         </div>
 
         <div class="col-md-4">
-            <label class="form-label">Уровень доступа</label>
-            <select name="access" class="form-select">
-                <option value="">Все уровни</option>
-                {% for access in accesses %}
-                    <option value="{{ access.id }}"
-                        {% if access_id == access.id|stringformat:"s" %}
-                            selected
-                        {% endif %}>
-                        {{ access.level }}
-                    </option>
-                {% endfor %}
-            </select>
+            {{ filter_form.access.label_tag }}
+            {{ filter_form.access }}
         </div>
 
         <div class="col-md-4">
-            <label class="form-label">Сортировка</label>
-            <select name="sort" class="form-select">
-                <option value="id">По ID</option>
-                <option value="title"
-                    {% if sort == "title" %}selected{% endif %}>
-                    По названию
-                </option>
-                <option value="date"
-                    {% if sort == "date" %}selected{% endif %}>
-                    По дате
-                </option>
-                <option value="family"
-                    {% if sort == "family" %}selected{% endif %}>
-                    По семье
-                </option>
-                <option value="category"
-                    {% if sort == "category" %}selected{% endif %}>
-                    По категории
-                </option>
-            </select>
+            {{ filter_form.sort.label_tag }}
+            {{ filter_form.sort }}
         </div>
 
         <div class="col-md-12">
             <div class="form-check">
-                <input type="checkbox"
-                       class="form-check-input"
-                       name="public_only"
-                       value="1"
-                       id="public_only"
-                       {% if public_only == "1" %}checked{% endif %}>
-
-                <label class="form-check-label" for="public_only">
-                    Показывать только общедоступные документы
-                </label>
+                {{ filter_form.public_only }}
+                {{ filter_form.public_only.label_tag }}
             </div>
         </div>
 
@@ -124,10 +61,14 @@
                class="btn btn-outline-secondary">
                 Сбросить
             </a>
+
+            <a href="{% url 'documents:create' %}"
+               class="btn btn-success">
+                Добавить документ
+            </a>
         </div>
 
     </div>
-
 </form>
 
 <div class="row">
