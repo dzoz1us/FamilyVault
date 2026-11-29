@@ -2,14 +2,24 @@
     <div class="card-body d-flex justify-content-between align-items-center">
         <div>
             <h5 class="card-title mb-1">
-                <a href="{% url 'documents:detail' document.id %}" class="text-decoration-none text-dark">
+                <a href="{% url 'documents:detail' document.id %}"
+                   class="text-decoration-none text-dark">
                     {{ document.title }}
                 </a>
             </h5>
+
             <p class="card-text text-muted small mb-0">
-                Семья: {{ document.family_name }} | Категория: {{ document.category_name }}
+                Семья: {{ document.family.name }} |
+                Категория: {{ document.category.name }}
             </p>
+
+            <small class="text-muted">
+                Дата: {{ document.date_added }}
+            </small>
         </div>
-        <span class="badge bg-info text-dark">{{ document.access_level }}</span>
+
+        <span class="badge bg-info text-dark">
+            {{ document.access.level }}
+        </span>
     </div>
 </div>

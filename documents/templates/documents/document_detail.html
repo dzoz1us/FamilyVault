@@ -1,26 +1,50 @@
 {% extends "base.html" %}
-{% block title %}{{ document.title }} - FamilyVault{% endblock %}
+
+{% block title %}
+    {{ document.title }} - FamilyVault
+{% endblock %}
 
 {% block content %}
-    {% if document %}
-        <div class="card shadow-sm mt-4">
-            <div class="card-header bg-primary text-white">
-                <h2 class="mb-0">{{ document.title }}</h2>
-            </div>
-            <div class="card-body">
-                <p class="card-text"><strong>ID документа:</strong> {{ document.id }}</p>
-                <p class="card-text"><strong>Семья:</strong> {{ document.family_name }}</p>
-                <p class="card-text"><strong>Категория:</strong> {{ document.category_name }}</p>
-                <p class="card-text">
-                    <strong>Уровень доступа:</strong> 
-                    <span class="badge bg-info text-dark">{{ document.access_level }}</span>
-                </p>
-                <p class="card-text"><strong>Дата добавления:</strong> {{ document.date_added }}</p>
-                <a href="{% url 'documents:list' %}" class="btn btn-outline-secondary mt-3">&larr; Назад к списку</a>
-            </div>
-        </div>
-    {% else %}
-        <h1 class="text-danger">Документ с указанным ID не найден</h1>
-        <a href="{% url 'documents:list' %}" class="btn btn-outline-secondary mt-3">&larr; Назад к списку</a>
-    {% endif %}
+
+<div class="card shadow-sm mt-4">
+
+    <div class="card-header bg-primary text-white">
+        <h2 class="mb-0">{{ document.title }}</h2>
+    </div>
+
+    <div class="card-body">
+
+        <p>
+            <strong>ID документа:</strong>
+            {{ document.id }}
+        </p>
+
+        <p>
+            <strong>Семья:</strong>
+            {{ document.family.name }}
+        </p>
+
+        <p>
+            <strong>Категория:</strong>
+            {{ document.category.name }}
+        </p>
+
+        <p>
+            <strong>Уровень доступа:</strong>
+            {{ document.access.level }}
+        </p>
+
+        <p>
+            <strong>Дата добавления:</strong>
+            {{ document.date_added }}
+        </p>
+
+        <a href="{% url 'documents:list' %}"
+           class="btn btn-outline-secondary mt-3">
+            Назад к списку
+        </a>
+
+    </div>
+</div>
+
 {% endblock %}
